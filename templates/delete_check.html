@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>YAML 删除检查系统</title>
+  <style>
+    textarea { width: 45%; height: 300px; margin: 10px; font-family: monospace; }
+    .container { display: flex; justify-content: space-around; }
+    .output { width: 90%; height: 150px; margin: 20px; }
+    button { padding: 10px 20px; margin: 10px; }
+  </style>
+</head>
+<body>
+  <h2>YAML 删除检查系统</h2>
+  <form method="POST" action="/check_delete">
+    <div class="container">
+      <textarea name="delete_keys" placeholder="请输入要删除的key或delete_keys列表">{{ delete_keys or '' }}</textarea>
+      <textarea name="modified_yaml" placeholder="请输入修改后的yaml配置">{{ modified_yaml or '' }}</textarea>
+    </div>
+    <div>
+      <button type="submit">检查</button>
+    </div>
+  </form>
+  <div>
+    <textarea readonly class="output" placeholder="检查结果">{{ result or '' }}</textarea>
+  </div>
+</body>
+</html>
