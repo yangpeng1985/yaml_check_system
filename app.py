@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 from utils.yaml_tools import check_deleted_keys
+from utils.yaml_tools import load_yaml, check_modify_config
 from utils.add_check_tools import check_added_yaml
 
 app = Flask(__name__)
@@ -7,6 +8,10 @@ app = Flask(__name__)
 @app.route('/')
 def index():
     return render_template('delete_check.html')
+
+# @app.route('/')
+# def index():
+#     return render_template('index.html')
 
 @app.route('/check_delete', methods=['POST'])
 def check_delete():
@@ -44,6 +49,33 @@ def add_check():
                            result=result,
                            check_value=check_value)
 
+@app.route('/modify_check', methods=['GET', 'POST'])
+def modify_check():
+    result = ""
+    original_yaml = ""
+    modified_yaml = ""
+    plan_yaml = ""
+
+    if request.method == 'POST':
+        original_yaml = request.form.get("original_yaml", "")
+        modified_yaml = request.form.get("modified_yaml", "")
+        plan_yaml = request.form.get("plan_yaml", "")
+
+        try:
+            original = load_yaml(original_yaml)
+            modified = load_yaml(modified_yaml)
+            plan = load_yaml(plan_yaml)
+
+            result = check_modify_config(original, modified, plan)
+
+        except Exception as e:
+            result = f"❌ YAML格式错误: {e}"
+
+    return render_template("modify_check.html",
+                           result=result,
+                           original_yaml=original_yaml,
+                           modified_yaml=modified_yaml,
+                           plan_yaml=plan_yaml)
 
 if __name__ == '__main__':
     app.run(debug=True)
