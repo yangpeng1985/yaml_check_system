@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}YAML 检查系统{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+        header { background: #1976d2; color: white; padding: 15px 30px; display: flex; align-items: center; justify-content: space-between; }
+        header a { color: white; text-decoration: none; margin-left: 20px; font-weight: bold; }
+        header a:hover { text-decoration: underline; }
+        main { padding: 30px; }
+        footer { text-align: center; color: #888; padding: 20px; font-size: 14px; }
+        .container { display: flex; gap: 20px; flex-wrap: wrap; }
+        .column { flex: 1; display: flex; flex-direction: column; }
+        textarea { width: 100%; height: 300px; padding: 10px; font-family: monospace; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; resize: vertical; }
+        button { padding: 8px 20px; border-radius: 6px; border: none; background: #1976d2; color: white; cursor: pointer; font-size: 15px; }
+        button:hover { background: #0d47a1; }
+        pre { background: #fff; padding: 15px; border-radius: 6px; border: 1px solid #ddd; white-space: pre-wrap; }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+<header>
+    <div><strong>YAML 配置检查系统</strong></div>
+    <nav>
+        <a href="{{ url_for('index') }}">首页</a>
+        <a href="{{ url_for('check_delete') }}">删除检查</a>
+        <a href="{{ url_for('add_check') }}">新增检查</a>
+        <a href="{{ url_for('modify_check') }}">修改检查</a>
+    </nav>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    © 2025 YAML 检查系统
+</footer>
+
+</body>
+</html>

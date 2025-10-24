@@ -1,30 +1,29 @@
-<!DOCTYPE html>
-<html lang="zh">
-<head>
-  <meta charset="UTF-8">
-  <title>YAML 新增检查系统</title>
-  <style>
-    textarea { width: 30%; height: 300px; margin: 10px; font-family: monospace; }
-    .container { display: flex; justify-content: space-around; }
-    .output { width: 90%; height: 200px; margin: 20px; }
-    button { padding: 10px 20px; margin: 10px; }
-  </style>
-</head>
-<body>
-  <h2>YAML 新增检查系统</h2>
-  <form method="POST">
+{% extends "base.html" %}
+{% block title %}配置新增检查{% endblock %}
+
+{% block content %}
+<h2>配置新增检查</h2>
+<form method="post">
     <div class="container">
-      <textarea name="before_yaml" placeholder="新增前配置">{{ before_yaml or '' }}</textarea>
-      <textarea name="after_yaml" placeholder="新增后配置">{{ after_yaml or '' }}</textarea>
-      <textarea name="added_yaml" placeholder="需要新增的配置">{{ added_yaml or '' }}</textarea>
+        <div class="column">
+            <h3>新增前配置</h3>
+            <textarea name="before_yaml">{{ before_yaml }}</textarea>
+        </div>
+        <div class="column">
+            <h3>新增后配置</h3>
+            <textarea name="after_yaml">{{ after_yaml }}</textarea>
+        </div>
+        <div class="column">
+            <h3>新增方案</h3>
+            <textarea name="added_yaml">{{ added_yaml }}</textarea>
+        </div>
     </div>
-    <div>
-      <label><input type="checkbox" name="check_value" {% if check_value %}checked{% endif %}> 检查key+value</label>
-      <button type="submit">检查</button>
-    </div>
-  </form>
-  <div>
-    <textarea readonly class="output" placeholder="检查结果">{{ result or '' }}</textarea>
-  </div>
-</body>
-</html>
+    <br>
+    <label><input type="checkbox" name="check_value" {% if check_value %}checked{% endif %}> 检查key+value</label>
+    <br><br>
+    <button type="submit">检查新增</button>
+</form>
+
+<h3>检查结果：</h3>
+<pre>{{ result }}</pre>
+{% endblock %}

@@ -1,90 +1,27 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <title>YAML 修改检查系统</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <style>
-        body {
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            margin: 30px;
-        }
-        h2 {
-            margin-bottom: 20px;
-        }
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        .container {
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            gap: 20px;
-        }
-        .column {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        textarea {
-            width: 100%;
-            height: 300px;
-            font-family: monospace;
-            font-size: 14px;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            resize: vertical;
-        }
-        button {
-            align-self: flex-start;
-            padding: 8px 20px;
-            border-radius: 6px;
-            background-color: #1976d2;
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-size: 15px;
-        }
-        button:hover {
-            background-color: #0d47a1;
-        }
-        pre {
-            background: #f7f7f7;
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-            white-space: pre-wrap;
-        }
-    </style>
-</head>
-<body>
-    <h2>YAML 修改检查</h2>
+{% extends "base.html" %}
+{% block title %}配置修改检查{% endblock %}
 
-    <form method="post">
-        <div class="container">
-            <div class="column">
-                <h3>修改前配置</h3>
-                <textarea name="original_yaml">{{ original_yaml }}</textarea>
-            </div>
-
-            <div class="column">
-                <h3>修改后配置</h3>
-                <textarea name="modified_yaml">{{ modified_yaml }}</textarea>
-            </div>
-
-            <div class="column">
-                <h3>修改方案</h3>
-                <textarea name="plan_yaml">{{ plan_yaml }}</textarea>
-            </div>
+{% block content %}
+<h2>配置修改检查</h2>
+<form method="post">
+    <div class="container">
+        <div class="column">
+            <h3>修改前配置</h3>
+            <textarea name="original_yaml">{{ original_yaml }}</textarea>
         </div>
+        <div class="column">
+            <h3>修改后配置</h3>
+            <textarea name="modified_yaml">{{ modified_yaml }}</textarea>
+        </div>
+        <div class="column">
+            <h3>修改方案</h3>
+            <textarea name="plan_yaml">{{ plan_yaml }}</textarea>
+        </div>
+    </div>
+    <br>
+    <button type="submit">检查修改</button>
+</form>
 
-        <button type="submit">检查修改</button>
-    </form>
-
-    <h3>检查结果：</h3>
-    <pre>{{ result }}</pre>
-</body>
-</html>
+<h3>检查结果：</h3>
+<pre>{{ result }}</pre>
+{% endblock %}
