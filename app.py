@@ -7,24 +7,32 @@ app = Flask(__name__)
 
 @app.route('/')
 def index():
-    return render_template('delete_check.html')
+    return render_template('index.html')
 
-# @app.route('/')
-# def index():
-#     return render_template('index.html')
-
-@app.route('/check_delete', methods=['POST'])
+@app.route('/check_delete', methods=['GET', 'POST'])
 def check_delete():
-    delete_keys_text = request.form.get('delete_keys', '')
-    modified_yaml_text = request.form.get('modified_yaml', '')
-    try:
-        result = check_deleted_keys(delete_keys_text, modified_yaml_text)
-    except Exception as e:
-        result = f"❌ 检查失败：{e}"
-    return render_template('delete_check.html',
-                           delete_keys=delete_keys_text,
-                           modified_yaml=modified_yaml_text,
-                           result=result)
+    # 初始化为空，保证GET访问时页面可正常显示
+    delete_keys_text = ''
+    modified_yaml_text = ''
+    result = ''
+
+    if request.method == 'POST':
+        # 仅在POST时执行检查逻辑
+        delete_keys_text = request.form.get('delete_keys', '')
+        modified_yaml_text = request.form.get('modified_yaml', '')
+        try:
+            result = check_deleted_keys(delete_keys_text, modified_yaml_text)
+        except Exception as e:
+            result = f"❌ 检查失败：{e}"
+
+    # 无论GET还是POST都渲染模板
+    return render_template(
+        'delete_check.html',
+        delete_keys=delete_keys_text,
+        modified_yaml=modified_yaml_text,
+        result=result
+    )
+
 
 @app.route('/add_check', methods=['GET', 'POST'])
 def add_check():

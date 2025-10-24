@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>YAML 配置检查系统</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            margin: 50px;
+            background-color: #f8f9fa;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+            gap: 40px;
+        }
+
+        .menu a {
+            display: inline-block;
+            padding: 20px 40px;
+            background-color: #1976d2;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 18px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .menu a:hover {
+            background-color: #0d47a1;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            margin-top: 80px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>YAML 配置检查系统</h1>
+    <div class="menu">
+        <a href="{{ url_for('check_delete') }}">🧹 配置删除检查</a>
+        <a href="{{ url_for('add_check') }}">🧩 配置新增检查</a>
+        <a href="{{ url_for('modify_check') }}">🔧 配置修改检查</a>
+    </div>
+    <footer>
+        © 2025 YAML 检查系统 | Flask 版
+    </footer>
+</body>
+</html>
