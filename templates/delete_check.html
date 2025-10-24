@@ -3,12 +3,22 @@
 
 {% block content %}
 <h2>配置删除检查</h2>
+
 <form method="post">
-    <textarea name="delete_keys" placeholder="输入需要删除的key">{{ delete_keys }}</textarea>
-    <textarea name="modified_yaml" placeholder="输入修改后的yaml">{{ modified_yaml }}</textarea>
-    <br><br>
-    <button type="submit">检查</button>
+    <div class="container" style="gap:20px; flex-wrap:wrap;">
+        <div class="column">
+            <h3>需要删除的key</h3>
+            <textarea name="delete_keys" placeholder="输入需要删除的key">{{ delete_keys }}</textarea>
+        </div>
+        <div class="column">
+            <h3>修改后的配置</h3>
+            <textarea name="modified_yaml" placeholder="输入修改后的yaml">{{ modified_yaml }}</textarea>
+        </div>
+    </div>
+    <br>
+    <button type="submit">检查删除</button>
 </form>
+
 <h3>检查结果：</h3>
 <pre>{{ result }}</pre>
 {% endblock %}
